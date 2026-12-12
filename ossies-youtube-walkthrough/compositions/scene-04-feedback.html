@@ -1,0 +1,193 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-latin-wght-normal.BgDaEnEv.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Mono Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Geist Variable", sans-serif;
+    }
+    .grid-light {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.4px, transparent 1.4px);
+      background-size: 72px 72px;
+    }
+    .browser-stage {
+      position: absolute;
+      left: 190px;
+      top: 72px;
+      width: 1540px;
+      height: 866px;
+      border-radius: 18px;
+      border: 1.5px solid #666666;
+      background: #f7f3eb;
+      box-shadow: 0 28px 64px rgba(17, 17, 17, 0.14);
+      overflow: hidden;
+    }
+    .browser-bar {
+      height: 44px;
+      background: #111111;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 16px;
+    }
+    .browser-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #666666;
+    }
+    .browser-viewport {
+      position: relative;
+      width: 1540px;
+      height: 822px;
+      overflow: hidden;
+    }
+    .ui-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transform-origin: 82% 72%;
+    }
+    .cursor-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .beta-callout {
+      position: absolute;
+      left: 230px;
+      bottom: 215px;
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #666666;
+      border-radius: 14px;
+      padding: 22px 30px;
+      box-shadow: 0 22px 48px rgba(17, 17, 17, 0.25);
+      z-index: 15;
+      opacity: 0;
+    }
+    .beta-title {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .beta-sub {
+      margin-top: 6px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      color: #d4d4d4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-04-feedback" data-width="1920" data-height="1080">
+    <div class="grid-light"></div>
+
+    <div id="s4-browser" class="browser-stage clip" data-start="0" data-duration="25.0">
+      <div class="browser-bar" data-layout-ignore>
+        <div class="browser-dots">
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+        </div>
+        <div>https://validation.ossies.in/#feedback</div>
+        <div style="width: 46px;"></div>
+      </div>
+
+      <div class="browser-viewport">
+        <img id="fb-empty" class="ui-shot" src="assets/captures/05_feedback_empty.png" alt="Feedback form initial state" />
+        <img id="fb-step12" class="ui-shot" src="assets/captures/05_feedback_step12.png" alt="Selected Indie Developer and 4 Painful" style="opacity: 0;" />
+        <img id="fb-filled" class="ui-shot" src="assets/captures/05_feedback_filled.png" alt="Filled critique, beta email, and consent box" style="opacity: 0;" />
+        <img id="fb-confirmed" class="ui-shot" src="assets/captures/05_feedback_confirmed.png" alt="Feedback received confirmation" style="opacity: 0;" />
+
+        <!-- Vector Cursor -->
+        <div id="s4-cursor" class="cursor-wrap">
+          <svg width="44" height="44" viewBox="0 0 36 36" fill="none">
+            <path d="M6 4L30 16L18 20L14 31L6 4Z" fill="#111111" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="s4-beta-badge" class="beta-callout clip" data-start="15.0" data-duration="7.2">
+      <div class="beta-title">Version 1 Beta Invite</div>
+      <div class="beta-sub">Saved directly in validation_feedback</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-browser", { opacity: 1, y: 10, scale: 0.99 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+
+    // Cursor enters and clicks Indie Developer + 4 · Painful + features
+    tl.fromTo("#s4-cursor", { opacity: 0, x: 1100, y: 650 }, { opacity: 1, x: 860, y: 310, duration: 0.7, ease: "power2.inOut" }, 3.8);
+    // Click rebound -> step12 state
+    tl.to("#s4-cursor", { scale: 0.84, duration: 0.08 }, 4.9);
+    tl.to("#s4-cursor", { scale: 1, duration: 0.14 }, 4.98);
+    tl.to("#fb-step12", { opacity: 1, duration: 0.15 }, 4.98);
+
+    // Cursor glides down to pain rating & features
+    tl.to("#s4-cursor", { x: 1030, y: 405, duration: 0.65, ease: "power2.inOut" }, 6.6);
+    tl.to("#s4-cursor", { scale: 0.84, duration: 0.08 }, 7.35);
+    tl.to("#s4-cursor", { scale: 1, duration: 0.14 }, 7.43);
+
+    // Scroll/swap to filled form (Steps 3-5 + Email + Consent) + gentle zoom onto email & submit
+    tl.to("#fb-filled", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 11.4);
+    tl.to("#fb-filled", { scale: 1.05, duration: 3.5, ease: "power2.inOut" }, 13.0);
+
+    // Highlight Version 1 Beta invite callout on "Drop your email..."
+    tl.fromTo("#s4-beta-badge", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 15.6);
+    tl.to("#s4-beta-badge", { opacity: 0, duration: 0.25 }, 21.8);
+
+    // Cursor moves to consent box and then Send feedback button
+    tl.to("#s4-cursor", { x: 705, y: 695, duration: 0.65, ease: "power2.inOut" }, 20.1);
+    tl.to("#s4-cursor", { scale: 0.84, duration: 0.08 }, 20.85);
+    tl.to("#s4-cursor", { scale: 1, duration: 0.14 }, 20.93);
+
+    tl.to("#s4-cursor", { x: 1010, y: 760, duration: 0.65, ease: "power2.inOut" }, 22.1);
+    tl.to("#s4-cursor", { scale: 0.84, duration: 0.08 }, 22.9);
+    tl.to("#s4-cursor", { scale: 1, duration: 0.14 }, 22.98);
+
+    // Confirmation card holds cleanly through 25.0s cut
+    tl.to("#fb-confirmed", { opacity: 1, duration: 0.25 }, 23.02);
+    tl.to("#s4-cursor", { opacity: 0, duration: 0.2 }, 23.2);
+
+    window.__timelines["scene-04-feedback"] = tl;
+  </script>
+</template>

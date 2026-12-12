@@ -1,0 +1,30 @@
+# External media & brand bundles (hosted separately on Google Drive)
+/assets/
+/ossies-youtube-walkthrough/assets/
+
+# Generated captures, HyperFrames cache, renders & logs
+/ossies-youtube-walkthrough/capture/
+/ossies-youtube-walkthrough/capture-review/
+/ossies-youtube-walkthrough/.hyperframes/
+/.hf-cache/
+/final-output/*
+!/final-output/.gitkeep
+/logs/*
+!/logs/.gitkeep
+
+# Toolchains & embedded upstream skill clones
+/.tools/
+/skills/video-use/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Secrets, OS & Windows/WSL metadata
+.env
+.env.*
+!*.env.example
+.DS_Store
+*:Zone.Identifier
+*.Zone.Identifier

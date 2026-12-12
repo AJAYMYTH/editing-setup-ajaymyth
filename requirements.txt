@@ -1,0 +1,15 @@
+edge-tts>=7.4.2
+faster-whisper>=1.2.1
+moviepy>=2.2.1
+pydub>=0.25.1
+librosa>=1.0.1
+soundfile>=0.14.0
+opencv-python-headless>=4.10.0
+pillow>=11.0.0
+numpy>=2.0.0
+matplotlib>=3.9.0
+srt>=3.5.3
+webvtt-py>=0.5.1
+onnxruntime>=1.19.0
+python-dotenv>=1.0.1
+requests>=2.32.0

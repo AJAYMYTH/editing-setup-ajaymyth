@@ -1,0 +1,217 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Primary Black","default":"#111111"},
+    {"id":"color-paper","type":"color","label":"Paper White","default":"#FFFFFF"},
+    {"id":"color-muted","type":"color","label":"Muted Gray","default":"#666666"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSSIES Validation Walkthrough</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bricolage Grotesque Variable";
+        font-style: normal;
+        font-weight: 200 800;
+        src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2") format("woff2-variations");
+      }
+      @font-face {
+        font-family: "Geist Variable";
+        font-style: normal;
+        font-weight: 100 900;
+        src: url("assets/fonts/geist-latin-wght-normal.BgDaEnEv.woff2") format("woff2-variations");
+      }
+      @font-face {
+        font-family: "Geist Mono Variable";
+        font-style: normal;
+        font-weight: 100 900;
+        src: url("assets/fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2") format("woff2-variations");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #111111;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="164"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 1: Visual Scenes (back-to-back, zero gaps) -->
+      <div
+        id="scene-01-hook"
+        class="clip"
+        data-composition-id="scene-01-hook"
+        data-composition-src="compositions/scene-01-hook.html"
+        data-start="0"
+        data-duration="21.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-02-what-is"
+        class="clip"
+        data-composition-id="scene-02-what-is"
+        data-composition-src="compositions/scene-02-what-is.html"
+        data-start="21.5"
+        data-duration="25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-03-why-need"
+        class="clip"
+        data-composition-id="scene-03-why-need"
+        data-composition-src="compositions/scene-03-why-need.html"
+        data-start="46.5"
+        data-duration="34.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-04-feedback"
+        class="clip"
+        data-composition-id="scene-04-feedback"
+        data-composition-src="compositions/scene-04-feedback.html"
+        data-start="81.0"
+        data-duration="25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-05-review"
+        class="clip"
+        data-composition-id="scene-05-review"
+        data-composition-src="compositions/scene-05-review.html"
+        data-start="106.0"
+        data-duration="34.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene-06-outro"
+        class="clip"
+        data-composition-id="scene-06-outro"
+        data-composition-src="compositions/scene-06-outro.html"
+        data-start="140.5"
+        data-duration="23.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <!-- Lane 2: Captions Overlay -->
+      <div
+        id="captions-a"
+        class="clip"
+        data-composition-id="captions-a"
+        data-composition-src="compositions/captions-a.html"
+        data-start="0"
+        data-duration="81.0"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+      <div
+        id="captions-b"
+        class="clip"
+        data-composition-id="captions-b"
+        data-composition-src="compositions/captions-b.html"
+        data-start="81.0"
+        data-duration="83.0"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 10;"
+      ></div>
+
+      <!-- Lane 3: Background Music Bed (ducked smoothly under speech) -->
+      <audio
+        id="bgm-bed"
+        class="clip"
+        src="assets/bgm/bed.wav"
+        data-start="0"
+        data-duration="164"
+        data-track-index="3"
+        data-volume="0.28"
+        data-fade-in="0.5"
+        data-fade-out="2.8"
+      ></audio>
+
+      <!-- Lane 4: Chapter AI Voiceovers (-14 LUFS) -->
+      <audio id="voice-ch01" class="clip" src="assets/voice/ch01.wav" data-start="0.5" data-duration="20.208" data-track-index="4" data-volume="1.0"></audio>
+      <audio id="voice-ch02" class="clip" src="assets/voice/ch02.wav" data-start="22.0" data-duration="24.024" data-track-index="4" data-volume="1.0"></audio>
+      <audio id="voice-ch03" class="clip" src="assets/voice/ch03.wav" data-start="47.0" data-duration="33.552" data-track-index="4" data-volume="1.0"></audio>
+      <audio id="voice-ch04" class="clip" src="assets/voice/ch04.wav" data-start="81.5" data-duration="23.736" data-track-index="4" data-volume="1.0"></audio>
+      <audio id="voice-ch05" class="clip" src="assets/voice/ch05.wav" data-start="106.5" data-duration="31.944" data-track-index="4" data-volume="1.0"></audio>
+      <audio id="voice-ch06" class="clip" src="assets/voice/ch06.wav" data-start="141.0" data-duration="19.152" data-track-index="4" data-volume="1.0"></audio>
+
+      <!-- Lane 5: Tactile Sound Effects (first strong transient 1 frame after picture) -->
+      <audio id="sfx-01-hook" class="clip" src="assets/sfx/c06_subtle_impacts__01_clean_keynote_sub_hit.wav" data-start="0.03" data-duration="0.85" data-track-index="5" data-volume="0.42"></audio>
+      <audio id="sfx-02-wipe" class="clip" src="assets/sfx/c01_transitions__02_warm_paper_glide.wav" data-start="4.58" data-duration="0.46" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-03-pop1" class="clip" src="assets/sfx/c03_ui_pops__01_soft_wooden_pop.wav" data-start="14.43" data-duration="0.16" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-04-pop2" class="clip" src="assets/sfx/c03_ui_pops__01_soft_wooden_pop.wav" data-start="15.83" data-duration="0.16" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-05-pop3" class="clip" src="assets/sfx/c03_ui_pops__01_soft_wooden_pop.wav" data-start="17.23" data-duration="0.16" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-06-pop4" class="clip" src="assets/sfx/c03_ui_pops__01_soft_wooden_pop.wav" data-start="19.03" data-duration="0.16" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-07-cut2" class="clip" src="assets/sfx/c01_transitions__01_silk_air_whoosh_fast.wav" data-start="21.53" data-duration="0.34" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-08-cut3" class="clip" src="assets/sfx/c01_transitions__04_clean_whip_cut.wav" data-start="46.53" data-duration="0.23" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-09-sol" class="clip" src="assets/sfx/c01_transitions__02_warm_paper_glide.wav" data-start="60.73" data-duration="0.46" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-10-pay" class="clip" src="assets/sfx/c02_tactile_clicks__02_braun_rotary_detent.wav" data-start="76.33" data-duration="0.11" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-11-cut4" class="clip" src="assets/sfx/c01_transitions__01_silk_air_whoosh_fast.wav" data-start="81.03" data-duration="0.34" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-12-clk1" class="clip" src="assets/sfx/c02_tactile_clicks__01_ceramic_keycap_thock.wav" data-start="85.92" data-duration="0.15" data-track-index="5" data-volume="0.40"></audio>
+      <audio id="sfx-13-clk2" class="clip" src="assets/sfx/c02_tactile_clicks__02_braun_rotary_detent.wav" data-start="88.38" data-duration="0.11" data-track-index="5" data-volume="0.40"></audio>
+      <audio id="sfx-14-clk3" class="clip" src="assets/sfx/c02_tactile_clicks__01_ceramic_keycap_thock.wav" data-start="101.88" data-duration="0.15" data-track-index="5" data-volume="0.40"></audio>
+      <audio id="sfx-15-send" class="clip" src="assets/sfx/c05_payoff_chimes__04_minimal_bell_ping.wav" data-start="103.98" data-duration="1.1" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-16-cut5" class="clip" src="assets/sfx/c01_transitions__01_silk_air_whoosh_fast.wav" data-start="106.03" data-duration="0.34" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-17-rev" class="clip" src="assets/sfx/c05_payoff_chimes__01_warm_glass_fifth.wav" data-start="135.02" data-duration="0.96" data-track-index="5" data-volume="0.36"></audio>
+      <audio id="sfx-18-cut6" class="clip" src="assets/sfx/c01_transitions__02_warm_paper_glide.wav" data-start="140.53" data-duration="0.46" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-19-sub" class="clip" src="assets/sfx/c02_tactile_clicks__01_ceramic_keycap_thock.wav" data-start="143.98" data-duration="0.15" data-track-index="5" data-volume="0.42"></audio>
+      <audio id="sfx-20-end" class="clip" src="assets/sfx/c05_payoff_chimes__01_warm_glass_fifth.wav" data-start="149.15" data-duration="0.96" data-track-index="5" data-volume="0.38"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

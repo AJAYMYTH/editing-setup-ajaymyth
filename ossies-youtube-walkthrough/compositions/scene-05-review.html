@@ -1,0 +1,216 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-latin-wght-normal.BgDaEnEv.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Mono Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #111111;
+      color: #ffffff;
+      font-family: "Geist Variable", sans-serif;
+    }
+    .grid-dark {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .browser-stage {
+      position: absolute;
+      left: 190px;
+      top: 72px;
+      width: 1540px;
+      height: 866px;
+      border-radius: 18px;
+      border: 1.5px solid #666666;
+      background: #f7f3eb;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .browser-bar {
+      height: 44px;
+      background: #000000;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 16px;
+      border-bottom: 1px solid #333333;
+    }
+    .browser-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #666666;
+    }
+    .url-wrap {
+      position: relative;
+      height: 24px;
+      width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .url-text {
+      position: absolute;
+      white-space: nowrap;
+    }
+    .browser-viewport {
+      position: relative;
+      width: 1540px;
+      height: 822px;
+      overflow: hidden;
+    }
+    .ui-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transform-origin: 50% 50%;
+    }
+    .crypto-card {
+      position: absolute;
+      left: 96px;
+      top: 190px;
+      width: 510px;
+      background: #111111;
+      color: #ffffff;
+      border: 1.5px solid #666666;
+      border-radius: 16px;
+      padding: 36px 38px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      z-index: 15;
+      opacity: 0;
+    }
+    .crypto-head {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .crypto-mono {
+      margin-top: 12px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      color: #ffffff;
+      border: 1px solid #666666;
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: #1a1a1a;
+      display: inline-block;
+    }
+    .crypto-note {
+      margin-top: 14px;
+      font-size: 28px;
+      line-height: 1.38;
+      color: #d4d4d4;
+    }
+    .cursor-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-review" data-width="1920" data-height="1080">
+    <div class="grid-dark"></div>
+
+    <div id="s5-browser" class="browser-stage clip" data-start="0" data-duration="36.0">
+      <div class="browser-bar" data-layout-ignore>
+        <div class="browser-dots">
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+        </div>
+        <div class="url-wrap">
+          <span id="s5-url-a" class="url-text">https://validation.ossies.in/#feedback</span>
+          <span id="s5-url-b" class="url-text" style="opacity: 0;">https://validation.ossies.in/review/</span>
+        </div>
+        <div style="width: 46px;"></div>
+      </div>
+
+      <div class="browser-viewport">
+        <img id="rv-tab" class="ui-shot" src="assets/captures/05_reviews_tab.png" alt="Reviews tab on homepage" />
+        <img id="rv-empty" class="ui-shot" src="assets/captures/06_review_empty.png" alt="Dedicated review page" style="opacity: 0;" />
+        <img id="rv-filled" class="ui-shot" src="assets/captures/06_review_filled.png" alt="Filled honest review with 159/1000 counter" style="opacity: 0;" />
+        <img id="rv-confirmed" class="ui-shot" src="assets/captures/06_review_confirmed.png" alt="Review received confirmation" style="opacity: 0;" />
+
+        <div id="s5-cursor" class="cursor-wrap">
+          <svg width="44" height="44" viewBox="0 0 36 36" fill="none">
+            <path d="M6 4L30 16L18 20L14 31L6 4Z" fill="#111111" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="s5-crypto" class="crypto-card clip" data-start="17.5" data-duration="11.5">
+      <div class="crypto-head">Client-Side Encryption</div>
+      <div class="crypto-mono">ML-KEM-768 + AES-256-GCM</div>
+      <div class="crypto-note">Encrypted locally in your browser before leaving your device. Email stays private.</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-browser", { opacity: 1, y: 10, scale: 0.99 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+
+    // Switch URL and viewport to /review/ when voice mentions "validation.ossies.in/review"
+    tl.to("#s5-url-a", { opacity: 0, duration: 0.2 }, 5.1);
+    tl.to("#s5-url-b", { opacity: 1, duration: 0.25 }, 5.2);
+    tl.to("#rv-empty", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 5.2);
+
+    // Swap to filled review showing 159 / 1000 counter (keep full left headline unclipped!)
+    tl.to("#rv-filled", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 10.5);
+    tl.to("#rv-filled", { scale: 1.02, duration: 2.8, ease: "power2.inOut" }, 12.2);
+
+    // Reset zoom & scale browser cleanly to right 62% as Post-Quantum card enters on left ("encrypted end-to-end...")
+    tl.to("#rv-filled", { scale: 1.0, duration: 0.5, ease: "power2.inOut" }, 18.0);
+    tl.to("#s5-browser", { scale: 0.74, x: 340, duration: 0.55, ease: "power2.inOut" }, 18.0);
+    tl.fromTo("#s5-crypto", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 18.4);
+
+    // Exit crypto card, re-center browser, cursor clicks Submit honest review
+    tl.to("#s5-crypto", { opacity: 0, x: -20, duration: 0.3, ease: "power2.in" }, 27.6);
+    tl.to("#s5-browser", { scale: 1.0, x: 0, duration: 0.55, ease: "power2.inOut" }, 27.7);
+
+    tl.fromTo("#s5-cursor", { opacity: 0, x: 1180, y: 600 }, { opacity: 1, x: 1020, y: 745, duration: 0.65, ease: "power2.inOut" }, 28.2);
+    tl.to("#s5-cursor", { scale: 0.84, duration: 0.08 }, 28.95);
+    tl.to("#s5-cursor", { scale: 1, duration: 0.14 }, 29.03);
+
+    // Show Review received confirmation card and hold cleanly through 36.0s cut!
+    tl.to("#rv-confirmed", { opacity: 1, duration: 0.3, ease: "power2.out" }, 29.1);
+    tl.to("#s5-cursor", { opacity: 0, duration: 0.2 }, 29.35);
+
+    window.__timelines["scene-05-review"] = tl;
+  </script>
+</template>

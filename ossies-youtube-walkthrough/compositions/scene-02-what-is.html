@@ -1,0 +1,244 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-latin-wght-normal.BgDaEnEv.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Mono Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Geist Variable", sans-serif;
+    }
+    .grid-light {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.4px, transparent 1.4px);
+      background-size: 72px 72px;
+    }
+    .browser-stage {
+      position: absolute;
+      left: 200px;
+      top: 78px;
+      width: 1520px;
+      height: 855px;
+      border-radius: 18px;
+      border: 1.5px solid #666666;
+      background: #f7f3eb;
+      box-shadow: 0 28px 64px rgba(17, 17, 17, 0.14);
+      overflow: hidden;
+    }
+    .browser-bar {
+      height: 44px;
+      background: #111111;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 16px;
+    }
+    .browser-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #666666;
+    }
+    .browser-viewport {
+      position: relative;
+      width: 1520px;
+      height: 811px;
+      overflow: hidden;
+    }
+    .shot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transform-origin: 72% 45%;
+    }
+    .callout-panel {
+      position: absolute;
+      left: 96px;
+      top: 165px;
+      width: 520px;
+      background: #111111;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 42px 44px;
+      box-shadow: 0 28px 64px rgba(17, 17, 17, 0.25);
+      opacity: 0;
+    }
+    .callout-panel h2 {
+      margin: 0 0 18px;
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 52px;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .callout-panel p {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.4;
+      color: #d4d4d4;
+    }
+    .pillars-stage {
+      position: absolute;
+      inset: 0;
+      background: #111111;
+      color: #ffffff;
+      padding: 130px 140px 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 48px;
+      opacity: 0;
+    }
+    .pillars-head {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .pillars-row {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #666666;
+    }
+    .pillar-box {
+      border-bottom: 1px solid #666666;
+      padding: 34px 12px;
+      display: grid;
+      grid-template-columns: 280px 440px 1fr;
+      align-items: baseline;
+      gap: 40px;
+      opacity: 0;
+    }
+    .pillar-kicker {
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      color: #a3a3a3;
+      letter-spacing: 0.04em;
+    }
+    .pillar-title {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .pillar-desc {
+      font-size: 28px;
+      line-height: 1.38;
+      color: #d4d4d4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-what-is" data-width="1920" data-height="1080">
+    <div class="grid-light"></div>
+
+    <!-- Live Browser Hero Showcase -->
+    <div id="s2-browser" class="browser-stage clip" data-start="0" data-duration="16.5">
+      <div class="browser-bar" data-layout-ignore>
+        <div class="browser-dots">
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+        </div>
+        <div>https://validation.ossies.in</div>
+        <div style="width: 46px;"></div>
+      </div>
+      <div class="browser-viewport">
+        <img id="s2-hero-a" class="shot-img" src="assets/captures/01_hero_a.png" alt="OSSIES Hero" />
+        <img id="s2-hero-b" class="shot-img" src="assets/captures/01_hero_b.png" alt="OSSIES Hero Diagram" style="opacity: 0;" />
+      </div>
+    </div>
+
+    <!-- GitHub Source-of-Truth Callout -->
+    <div id="s2-callout" class="callout-panel clip" data-start="7.8" data-duration="8.7">
+      <h2>GitHub stays your source of truth.</h2>
+      <p>Does not replace GitHub Issues or Pull Requests. Sits cleanly on top as the matching &amp; reputation layer.</p>
+    </div>
+
+    <!-- 3 Trust Rules (Public metadata, Zero private repos, 100% free) -->
+    <div id="s2-pillars" class="pillars-stage clip" data-start="15.8" data-duration="9.2">
+      <div class="pillars-head">Built around GitHub privacy &amp; trust</div>
+      <div class="pillars-row">
+        <div id="s2-p1" class="pillar-box">
+          <div class="pillar-kicker">READ-ONLY</div>
+          <div class="pillar-title">Public Metadata Only</div>
+          <div class="pillar-desc">Reads open issues and merged PR events on public repos.</div>
+        </div>
+        <div id="s2-p2" class="pillar-box">
+          <div class="pillar-kicker">SECURITY</div>
+          <div class="pillar-title">Zero Private Access</div>
+          <div class="pillar-desc">Never requests private repository access or write keys.</div>
+        </div>
+        <div id="s2-p3" class="pillar-box">
+          <div class="pillar-kicker">CONTRIBUTORS</div>
+          <div class="pillar-title">100% Free Forever</div>
+          <div class="pillar-desc">Discover projects, request roles, and build your OSSIES Score free.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Browser enters cleanly already visible on cut (zero flash seam)
+    tl.fromTo("#s2-browser",
+      { opacity: 1, y: 12, scale: 0.985 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" },
+      0
+    );
+
+    // Swap hero diagram frame to show OfficialHairline role rotation + gentle zoom onto diagram
+    tl.to("#s2-hero-b", { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 3.2);
+    tl.to("#s2-hero-a, #s2-hero-b", { scale: 1.15, x: -70, y: -14, duration: 2.6, ease: "power2.inOut" }, 4.2);
+
+    // Reset zoom & scale browser cleanly to right 62% so left callout never overlaps or clips hero text!
+    tl.to("#s2-hero-a, #s2-hero-b", { scale: 1.0, x: 0, y: 0, duration: 0.55, ease: "power2.inOut" }, 7.7);
+    tl.to("#s2-browser", { scale: 0.72, x: 350, y: 0, duration: 0.6, ease: "power2.inOut" }, 7.7);
+    tl.fromTo("#s2-callout", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 8.1);
+
+    // Colour flood to dark trust rules at 15.8s ("reads only public repository metadata...")
+    tl.fromTo("#s2-pillars",
+      { opacity: 1, clipPath: "inset(0% 0% 100% 0%)" },
+      { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" },
+      15.8
+    );
+    tl.fromTo("#s2-p1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 16.4);
+    tl.fromTo("#s2-p2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 19.2);
+    tl.fromTo("#s2-p3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 21.7);
+
+    // Hold cleanly through 25.0s cut (zero blank flash)
+
+    window.__timelines["scene-02-what-is"] = tl;
+  </script>
+</template>

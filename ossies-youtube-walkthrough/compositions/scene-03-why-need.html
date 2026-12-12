@@ -1,0 +1,301 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-latin-wght-normal.BgDaEnEv.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Mono Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #111111;
+      color: #ffffff;
+      font-family: "Geist Variable", sans-serif;
+    }
+    .grid-dark {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .problem-layout {
+      position: absolute;
+      inset: 0;
+      padding: 110px 100px 150px;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .stat-row {
+      border-left: 2px solid #666666;
+      padding-left: 28px;
+      opacity: 0;
+    }
+    .stat-num {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .stat-label {
+      margin-top: 8px;
+      font-size: 28px;
+      color: #d4d4d4;
+    }
+    .frame-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      border: 1.5px solid #666666;
+      overflow: hidden;
+      background: #f7f3eb;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+    }
+    .frame-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .solution-stage {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      color: #111111;
+      clip-path: inset(0% 0% 0% 100%);
+    }
+    .grid-light {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.4px, transparent 1.4px);
+      background-size: 72px 72px;
+    }
+    .sol-layout {
+      position: absolute;
+      inset: 0;
+      padding: 84px 120px 160px;
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .sol-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .sol-heading {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: #111111;
+    }
+    .sol-badge {
+      background: #ffffff;
+      color: #111111;
+      border: 1.5px solid #999999;
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 1;
+    }
+    .sol-badge.active {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+    .sol-badge-title {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .sol-badge-sub {
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      opacity: 0.8;
+    }
+    .sol-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      border: 1.5px solid #666666;
+      overflow: hidden;
+      background: #f7f3eb;
+      box-shadow: 0 28px 64px rgba(17, 17, 17, 0.14);
+    }
+    .sol-viewport img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .compare-stage {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      padding: 74px 160px 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+    }
+    .compare-frame {
+      width: 1360px;
+      height: 765px;
+      border-radius: 16px;
+      border: 1.5px solid #666666;
+      overflow: hidden;
+      background: #f7f3eb;
+      box-shadow: 0 28px 64px rgba(17, 17, 17, 0.14);
+    }
+    .compare-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 68%;
+      transform-origin: center 72%;
+    }
+    .payoff-pill {
+      background: #111111;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 16px 38px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      box-shadow: 0 18px 40px rgba(17, 17, 17, 0.22);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-why-need" data-width="1920" data-height="1080">
+    <div class="grid-dark"></div>
+
+    <!-- Part 1: Problem (0.0 - 14.5s) -->
+    <div id="s3-problem" class="problem-layout clip" data-start="0" data-duration="15.0">
+      <div class="stat-stack">
+        <div id="s3-st1" class="stat-row">
+          <div class="stat-num">14</div>
+          <div class="stat-label">drive-by replies for 1 post</div>
+        </div>
+        <div id="s3-st2" class="stat-row">
+          <div class="stat-num">3</div>
+          <div class="stat-label">stale issue claims that ghost</div>
+        </div>
+        <div id="s3-st3" class="stat-row">
+          <div class="stat-num">4 mo</div>
+          <div class="stat-label">silent repo wasted on Saturday</div>
+        </div>
+      </div>
+
+      <div id="s3-prob-frame" class="frame-box">
+        <img src="assets/captures/02_problem.png" alt="Broken matchmaking problem" />
+      </div>
+    </div>
+
+    <!-- Part 2: Solution (14.2 - 27.2s) -->
+    <div id="s3-solution" class="solution-stage clip" data-start="14.2" data-duration="13.5">
+      <div class="grid-light"></div>
+      <div class="sol-layout">
+        <div class="sol-rail">
+          <div class="sol-heading">Built to fix<br/>both sides.</div>
+          <div id="sb-1" class="sol-badge">
+            <div class="sol-badge-title">Weekly Caps &amp; 30d Expiry</div>
+            <div class="sol-badge-sub">Max 10 open join requests</div>
+          </div>
+          <div id="sb-2" class="sol-badge">
+            <div class="sol-badge-title">Skill-Targeted Alerts</div>
+            <div class="sol-badge-sub">Frontend pings Frontend only</div>
+          </div>
+          <div id="sb-3" class="sol-badge">
+            <div class="sol-badge-title">Live Health Score</div>
+            <div class="sol-badge-sub">Commit cadence · 6h reply time</div>
+          </div>
+        </div>
+
+        <div class="sol-viewport">
+          <img id="sol-img-12" src="assets/captures/03_solution_cards.png" alt="OSSIES Solution Cards 1 and 2" />
+          <img id="sol-img-34" src="assets/captures/03_solution_cards_34.png" alt="OSSIES Solution Cards 3 and 4" style="opacity: 0;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Part 3: Compare & Payoff (26.5 - 34.5s) -->
+    <div id="s3-compare" class="compare-stage clip" data-start="26.5" data-duration="8.0">
+      <div class="grid-light"></div>
+      <div class="compare-frame">
+        <img id="cmp-img" src="assets/captures/04_compare.png" alt="Why OSSIES stands out comparison table" />
+      </div>
+      <div id="cmp-pill" class="payoff-pill">OSSIES Score = Merged PRs only · Sparks = 0% Score</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Problem stats arrive on voice cues ("14 drive-by replies", "3 stale issue claims", "four months")
+    tl.fromTo("#s3-prob-frame", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.2);
+    tl.fromTo("#s3-st1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 5.1);
+    tl.fromTo("#s3-st2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 7.2);
+    tl.fromTo("#s3-st3", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 11.8);
+
+    // Wipe into white Solution world ("OSSIES fixes both sides...")
+    tl.fromTo("#s3-solution",
+      { clipPath: "inset(0% 0% 0% 100%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut" },
+      14.2
+    );
+
+    // Highlight Capability 1 ("weekly caps and 30-day expiry")
+    tl.to("#sb-1", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.3, ease: "expo.out" }, 17.5);
+    // Highlight Capability 2 ("skill-targeted alerts")
+    tl.to("#sb-1", { backgroundColor: "#ffffff", color: "#111111", borderColor: "#999999", duration: 0.25 }, 20.8);
+    tl.to("#sb-2", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.3, ease: "expo.out" }, 20.8);
+
+    // Swap viewport to Cards 3 & 4 + Highlight Capability 3 ("live Health Scores")
+    tl.to("#sol-img-34", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 24.4);
+    tl.to("#sb-2", { backgroundColor: "#ffffff", color: "#111111", borderColor: "#999999", duration: 0.25 }, 25.0);
+    tl.to("#sb-3", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.3, ease: "expo.out" }, 25.0);
+
+    // Transition to Compare table + Merged PRs Only payoff (hold cleanly through 34.5s cut)
+    tl.fromTo("#s3-compare", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 26.8);
+    tl.fromTo("#cmp-img", { scale: 1 }, { scale: 1.12, duration: 3.5, ease: "power2.inOut" }, 27.5);
+    tl.fromTo("#cmp-pill", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 29.8);
+
+    window.__timelines["scene-03-why-need"] = tl;
+  </script>
+</template>

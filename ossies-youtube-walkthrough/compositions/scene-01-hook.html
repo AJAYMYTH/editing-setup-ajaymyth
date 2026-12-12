@@ -1,0 +1,267 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque Variable";
+      font-style: normal;
+      font-weight: 200 800;
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-latin-wght-normal.BgDaEnEv.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Geist Mono Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      src: url("assets/fonts/geist-mono-latin-wght-normal.XN7g48iV.woff2") format("woff2-variations");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #111111;
+      color: #ffffff;
+      font-family: "Geist Variable", sans-serif;
+    }
+    .grid-dark {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hook-stage {
+      position: absolute;
+      inset: 0;
+      padding: 140px 140px 180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 96px;
+    }
+    .hook-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 1040px;
+    }
+    .hook-line {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-weight: 700;
+      font-size: 86px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+    .hook-line.muted {
+      color: #a3a3a3;
+    }
+    .hook-sub {
+      margin-top: 18px;
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 30px;
+      font-weight: 500;
+      color: #d4d4d4;
+      letter-spacing: -0.01em;
+    }
+    .mark-box {
+      width: 340px;
+      height: 340px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .white-stage {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      color: #111111;
+      clip-path: inset(100% 0% 0% 0%);
+    }
+    .grid-light {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.4px, transparent 1.4px);
+      background-size: 72px 72px;
+    }
+    .logo-lockup {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding-bottom: 80px;
+    }
+    .logo-lockup img {
+      width: 480px;
+      height: auto;
+      display: block;
+    }
+    .url-pill {
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #111111;
+      border: 1.5px solid #111111;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 14px 36px;
+      letter-spacing: -0.01em;
+    }
+    .roadmap-stage {
+      position: absolute;
+      inset: 0;
+      padding: 110px 180px 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+    }
+    .roadmap-head {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #111111;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .road-card {
+      background: #ffffff;
+      color: #111111;
+      border: 1.5px solid #666666;
+      border-radius: 16px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 42px rgba(17, 17, 17, 0.05);
+    }
+    .road-num {
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #666666;
+    }
+    .road-title {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .road-meta {
+      font-family: "Geist Mono Variable", monospace;
+      font-size: 28px;
+      color: #666666;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-hook" data-width="1920" data-height="1080">
+    <div class="grid-dark"></div>
+
+    <!-- Part 1: Hook on Black (#111111) -->
+    <div id="s1-hook" class="hook-stage clip" data-start="0" data-duration="5.1">
+      <div class="hook-lines">
+        <div id="h-line-1" class="hook-line">14 drive-by replies.</div>
+        <div id="h-line-2" class="hook-line muted" style="opacity: 0;">3 ghosted issues.</div>
+        <div id="h-line-3" class="hook-line" style="opacity: 0;">0 merged PRs.</div>
+        <div id="h-sub" class="hook-sub" style="opacity: 0;">Open source has a matchmaking problem.</div>
+      </div>
+
+      <div class="mark-box">
+        <svg viewBox="0 0 260 260" width="300" height="300" aria-label="OSSIES geometric mark">
+          <rect x="24" y="42" width="96" height="96" rx="18" fill="#FFFFFF" />
+          <rect id="mark-slot" x="152" y="14" width="96" height="96" rx="18" fill="#FFFFFF" />
+          <rect x="24" y="150" width="96" height="96" rx="18" fill="#FFFFFF" />
+          <rect x="132" y="150" width="96" height="96" rx="18" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Part 2 & 3: White Paper Reveal + Roadmap -->
+    <div id="s1-white" class="white-stage clip" data-start="4.5" data-duration="17.0">
+      <div class="grid-light"></div>
+
+      <div id="s1-logo-lockup" class="logo-lockup">
+        <img id="s1-logo-img" src="assets/brand/ossies-logo-black.svg" alt="OSSIES" />
+        <div id="s1-url-pill" class="url-pill">ossies.in · validation.ossies.in</div>
+      </div>
+
+      <div id="s1-roadmap" class="roadmap-stage">
+        <div class="roadmap-head">In this walkthrough</div>
+        <div class="roadmap-grid">
+          <div id="road-1" class="road-card">
+            <div class="road-num" id="rn-1">01</div>
+            <div class="road-title">Submit Feedback</div>
+            <div class="road-meta" id="rm-1">/#feedback</div>
+          </div>
+          <div id="road-2" class="road-card">
+            <div class="road-num" id="rn-2">02</div>
+            <div class="road-title">Encrypted Review</div>
+            <div class="road-meta" id="rm-2">/review · ML-KEM-768</div>
+          </div>
+          <div id="road-3" class="road-card">
+            <div class="road-num" id="rn-3">03</div>
+            <div class="road-title">Version 1 Beta</div>
+            <div class="road-meta" id="rm-3">Early-access invite</div>
+          </div>
+          <div id="road-4" class="road-card">
+            <div class="road-num" id="rn-4">04</div>
+            <div class="road-title">Newsletter &amp; Updates</div>
+            <div class="road-meta" id="rm-4">Footer · Release notes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 shows line 1 + 4-block mark; slot block settles into place
+    tl.fromTo("#mark-slot", { x: 18, y: -14 }, { x: -20, y: 28, duration: 1.4, ease: "expo.out" }, 0.15);
+    tl.fromTo("#h-line-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 1.25);
+    tl.fromTo("#h-line-3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 2.25);
+    tl.fromTo("#h-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 3.15);
+
+    // Wipe into white world on "Today, let's walk through OSSIES"
+    tl.fromTo("#s1-white",
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.inOut" },
+      4.55
+    );
+    tl.fromTo("#s1-logo-img", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 4.95);
+    tl.fromTo("#s1-url-pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 6.75);
+
+    // Swap from logo lockup to full 4-card roadmap grid immediately visible, then highlight each card on voice cue
+    tl.to("#s1-logo-lockup", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 10.55);
+    tl.fromTo("#s1-roadmap", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 10.75);
+    tl.fromTo(".road-card", { y: 18 }, { y: 0, duration: 0.4, stagger: 0.08, ease: "expo.out" }, 10.8);
+
+    // Highlight active card cleanly on voice cues without ever blanking the screen before cut at 21.5s
+    tl.to("#road-1", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.28, ease: "expo.out" }, 14.4);
+    tl.to("#rn-1, #rm-1", { color: "#d4d4d4", duration: 0.28 }, 14.4);
+
+    tl.to("#road-2", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.28, ease: "expo.out" }, 15.8);
+    tl.to("#rn-2, #rm-2", { color: "#d4d4d4", duration: 0.28 }, 15.8);
+
+    tl.to("#road-3", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.28, ease: "expo.out" }, 17.2);
+    tl.to("#rn-3, #rm-3", { color: "#d4d4d4", duration: 0.28 }, 17.2);
+
+    tl.to("#road-4", { backgroundColor: "#111111", color: "#ffffff", borderColor: "#111111", duration: 0.28, ease: "expo.out" }, 19.0);
+    tl.to("#rn-4, #rm-4", { color: "#d4d4d4", duration: 0.28 }, 19.0);
+
+    window.__timelines["scene-01-hook"] = tl;
+  </script>
+</template>
